@@ -100,6 +100,9 @@ if sys.platform == "darwin":
             target = "x86_64-apple-macos"
         extra_compile_args.extend(["-target", target])
 
+if sys.platform == "hp-ux11":
+    extra_compile_args.extend(["+Onolimit"])
+
 setup(
     ext_modules=[
         Extension(
