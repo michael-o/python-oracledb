@@ -442,9 +442,9 @@ cdef list _string_list_to_python(dpiStringList *str_list):
         uint32_t i
         str temp
     try:
-        result = cpython.PyList_New(str_list.numStrings)
-        for i in range(str_list.numStrings):
-            temp = str_list.strings[i][:str_list.stringLengths[i]].decode()
+        result = cpython.PyList_New(str_list.n.numStrings)
+        for i in range(str_list.n.numStrings):
+            temp = str_list.p.strings[i][:str_list.l.stringLengths[i]].decode()
             cpython.Py_INCREF(temp)
             cpython.PyList_SET_ITEM(result, i, temp)
         return result

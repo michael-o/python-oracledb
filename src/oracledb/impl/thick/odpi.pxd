@@ -503,10 +503,22 @@ cdef extern from "impl/thick/odpi/embed/dpi.c":
         uint16_t statementType
         bint isReturning
 
-    ctypedef struct dpiStringList:
+    ctypedef union dpiStringList_n:
         uint32_t numStrings
+        uint32_t numNames
+
+    ctypedef union dpiStringList_p:
         const char **strings
+        const char **names
+
+    ctypedef union dpiStringList_l:
         uint32_t *stringLengths
+        uint32_t *nameLengths
+
+    ctypedef struct dpiStringList:
+        dpiStringList_n n
+        dpiStringList_p p
+        dpiStringList_l l
 
     ctypedef struct dpiSubscrCreateParams:
         uint32_t subscrNamespace
